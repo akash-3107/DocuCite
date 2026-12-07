@@ -2,7 +2,7 @@
 
 **Document Q&A with verifiable citations, and the evaluation harness to prove it works.**
 
-Citewise answers questions about your documents using retrieval-augmented generation (RAG). Every answer carries page-level citations, and when the documents don't contain the answer, it says so instead of guessing. The project puts as much effort into *measuring* quality (a hand-reviewed golden dataset, separate retrieval and generation metrics, a pass/fail quality gate) as into building the pipeline.
+Docucite answers questions about your documents using retrieval-augmented generation (RAG). Every answer carries page-level citations, and when the documents don't contain the answer, it says so instead of guessing. The project puts as much effort into *measuring* quality (a hand-reviewed golden dataset, separate retrieval and generation metrics, a pass/fail quality gate) as into building the pipeline.
 
 > **Status:** ingestion, retrieval, evaluation, and the API are complete. Containerized deployment and the CI evaluation gate are in progress (see [Roadmap](#roadmap)).
 
@@ -68,7 +68,7 @@ flowchart LR
 **Prerequisites:** Python 3.11+, Docker, an OpenAI API key.
 
 ```bash
-git clone <repo-url> citewise && cd citewise
+git clone <repo-url> docucite && cd docucite
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
