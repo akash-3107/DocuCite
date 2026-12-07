@@ -1,0 +1,18 @@
+langchain
+langchain-core
+langchain-community
+langchain-openai
+langchain-text-splitters
+pypdf
+requests
+python-dotenv
+psycopg[binary]
+pgvector
+numpy
+fastapi
+uvicorn[standard]
+python-multipart      # file uploads
+slowapi               # rate limiting
+psycopg[binary,pool]  # pool support (replaces psycopg[binary])
+httpx                 # for tests (TestClient)
+pytest

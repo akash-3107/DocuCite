@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16      # Postgres 16 with the pgvector extension preinstalled
+    environment:
+      POSTGRES_USER: docpilot
+      POSTGRES_PASSWORD: docpilot
+      POSTGRES_DB: docpilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data                       # data survives container restarts
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql    # runs once, on first start
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docpilot"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

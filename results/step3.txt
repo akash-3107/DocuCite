@@ -1,0 +1,88 @@
+python -m app.ingest --dry-run --show 2
+/Users/akash/Documents/LearningProjects/Langchain_RAG_Eval_DocuAI/app/ingest.py:8: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.document_loaders import PyPDFLoader
+W1025 00:23:56.688000 78716 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+attention_paper.pdf  [cs800-ov100-clean]
+  pages kept: 15   chunks: 63
+  chunk chars: min 61, median 739, max 799
+  boilerplate removed: ['#']
+  --- p.1 ---
+  'Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani∗\nGoogle Brain\navaswani@google.com\nNoam Shazeer∗\nGoogle Brain\nnoam@google.com\nNiki Par'
+  --- p.1 ---
+  'convolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and con'
+
+rag_paper.pdf  [cs800-ov100-clean]
+  pages kept: 19   chunks: 106
+  chunk chars: min 191, median 741, max 799
+  boilerplate removed: ['#']
+  --- p.1 ---
+  'Retrieval-Augmented Generation for\nKnowledge-Intensive NLP Tasks\nPatrick Lewis†‡, Ethan Perez⋆,\nAleksandra Piktus†, Fabio Petroni†, Vladimir Karpukhin†, Naman Goyal†, Heinrich Küttler†,\nMike Lewis†, Wen-tau Yih†, Tim Rocktäschel†‡, Sebastian Riedel†‡, Douwe Kiela†\n†Facebook AI Research;‡University C'
+  --- p.1 ---
+  'lags behind task-speciﬁc architectures. Additionally, providing provenance for their\ndecisions and updating their world knowledge remain open research problems. Pretrained models with a differentiable access mechanism to explicit non-parametric\nmemory have so far been only investigated for extractiv'
+
+
+
+
+  ------
+
+  python -m app.ingest --dry-run --no-clean --show 2
+/Users/akash/Documents/LearningProjects/Langchain_RAG_Eval_DocuAI/app/ingest.py:8: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.document_loaders import PyPDFLoader
+W1025 00:24:35.952000 78834 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+attention_paper.pdf  [cs800-ov100-raw]
+  pages kept: 15   chunks: 64
+  chunk chars: min 64, median 737, max 797
+  --- p.1 ---
+  'Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures in this paper solely for use in journalistic or\nscholarly works.\nAttention Is All You Need\nAshish Vaswani∗\nGoogle Brain\navaswani@google.com\nNoam Shazeer∗\nGoogle Brain\nnoam@google.com\nNiki Par'
+  --- p.1 ---
+  'convolutional neural networks that include an encoder and a decoder. The best\nperforming models also connect the encoder and decoder through an attention\nmechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and con'
+
+rag_paper.pdf  [cs800-ov100-raw]
+  pages kept: 19   chunks: 108
+  chunk chars: min 138, median 745, max 797
+  --- p.1 ---
+  'Retrieval-Augmented Generation for\nKnowledge-Intensive NLP Tasks\nPatrick Lewis†‡, Ethan Perez⋆,\nAleksandra Piktus†, Fabio Petroni†, Vladimir Karpukhin†, Naman Goyal†, Heinrich Küttler†,\nMike Lewis†, Wen-tau Yih†, Tim Rocktäschel†‡, Sebastian Riedel†‡, Douwe Kiela†\n†Facebook AI Research;‡University C'
+  --- p.1 ---
+  'lags behind task-speciﬁc architectures. Additionally, providing provenance for their\ndecisions and updating their world knowledge remain open research problems. Pre-\ntrained models with a differentiable access mechanism to explicit non-parametric\nmemory have so far been only investigated for extract'
+
+
+
+  ---------
+
+  docker compose exec db psql -U docpilot -c \
+  "SELECT d.collection, count(DISTINCT d.id) AS docs, count(c.id) AS chunks
+   FROM documents d JOIN chunks c ON c.document_id = d.id GROUP BY 1 ORDER BY 1;"
+     collection     | docs | chunks 
+--------------------+------+--------
+ cs1600-ov200-clean |    2 |     90
+ cs400-ov50-clean   |    2 |    323
+ cs800-ov100-clean  |    2 |    169
+ cs800-ov100-raw    |    2 |    172
+(4 rows)
+
+
+-------
+python -m scripts.compare_collections "What are the two components of the RAG model?"
+
+=== cs1600-ov200-clean ===
+0.537  rag_paper.pdf p.2   475 chars | 'leverage two components: (i) a retriever pη(z|x) with parametersη that'
+0.515  rag_paper.pdf p.7  1578 chars | '[33, 59, 39], we also investigate generation diversity by calculating '
+0.500  rag_paper.pdf p.4  1460 chars | 'for knowledge-intensive tasks [20]. We treat questions and answers as '
+
+=== cs400-ov50-clean ===
+0.585  rag_paper.pdf p.6   365 chars | 'than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of'
+0.570  rag_paper.pdf p.3   374 chars | 'distribution over generated text. In one approach, RAG-Sequence, the m'
+0.552  rag_paper.pdf p.3   394 chars | '2.1 Models\nRAG-Sequence Model The RAG-Sequence model uses the same ret'
+
+=== cs800-ov100-clean ===
+0.537  rag_paper.pdf p.2   475 chars | 'leverage two components: (i) a retriever pη(z|x) with parametersη that'
+0.525  rag_paper.pdf p.6   745 chars | 'pairs of generations from BART and RAG-Token. Evaluators indicated tha'
+0.515  rag_paper.pdf p.3   750 chars | '2.1 Models\nRAG-Sequence Model The RAG-Sequence model uses the same ret'
+
+=== cs800-ov100-raw ===
+0.535  rag_paper.pdf p.2   479 chars | 'leverage two components: (i) a retriever pη(z|x) with parametersη that'
+0.523  rag_paper.pdf p.6   202 chars | 'state-of-the-art models, which are complex pipeline systems with domai'
+0.515  rag_paper.pdf p.3   750 chars | '2.1 Models\nRAG-Sequence Model The RAG-Sequence model uses the same ret'
+

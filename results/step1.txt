@@ -1,0 +1,30 @@
+python scripts/toy_rag.py
+/Users/akash/Documents/LearningProjects/Langchain_RAG_Eval_DocuAI/scripts/toy_rag.py:3: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.document_loaders import PyPDFLoader
+W1025 00:18:47.903000 77799 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loaded 34 pages
+Split into 172 chunks
+
+======================================================================
+Q: What are the two components of the RAG model in the Lewis et al. paper?
+
+--- Plain LLM (no retrieval) ---
+In the paper by Lewis et al. on the RAG (Retrieval-Augmented Generation) model, the two main components are:
+
+1. **Retriever**: This component is responsible for retrieving relevant documents or pieces of information from a large corpus based on a given query. It typically uses techniques from information retrieval to find the most pertinent data that can assist in generating a response.
+
+2. **Generator**: This component takes the retrieved documents and the original query to generate a coherent and contextually relevant response. It usually employs a generative model, such as a transformer-based architecture, to synthesize the information from the retrieved documents into a natural language output.
+
+Together, these components enable the RAG model to leverage external knowledge effectively while generating responses, enhancing the quality and relevance of the generated text.
+
+--- RAG ---
+The two components of the RAG model are: (i) a retriever \( p_{\eta}(z|x) \) with parameters \( \eta \) that returns (top-K truncated) distributions over text passages given a query \( x \), and (ii) a generator \( p_{\theta}(y_i|x,z,y_{1:i-1}) \) parametrized [rag_paper.pdf, p.2].
+
+======================================================================
+Q: What is the capital of Australia's largest lake?
+
+--- Plain LLM (no retrieval) ---
+The capital of Australia's largest lake, Lake Eyre, is the town of William Creek. Lake Eyre is located in South Australia and is known for being the largest lake in Australia when it is filled with water, although it is often dry. William Creek serves as a small settlement and a base for visitors to the area.
+
+--- RAG ---
+I don't know based on the provided documents.

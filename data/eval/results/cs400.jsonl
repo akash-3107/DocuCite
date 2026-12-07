@@ -1,0 +1,54 @@
+{"id": "q001", "question": "What is the focus of Gary Marcus's 2020 paper on artificial intelligence?", "answerable": true, "rank": 1, "retrieval_ms": 510.11412497609854}
+{"id": "q002", "question": "How does the Transformer model compare to other models in terms of performance?", "answerable": true, "rank": 10, "retrieval_ms": 530.7711249915883}
+{"id": "q003", "question": "Who authored the paper on learning phrase representations using RNN encoder-decoder?", "answerable": true, "rank": 1, "retrieval_ms": 487.8294999944046}
+{"id": "q004", "question": "How does the retrieval-augmented generation approach utilize Wikipedia in its process?", "answerable": true, "rank": null, "retrieval_ms": 1442.6804999820888}
+{"id": "q005", "question": "What are the three sections of Dante's 14th century work?", "answerable": true, "rank": 1, "retrieval_ms": 482.1033750195056}
+{"id": "q006", "question": "What aspect of the legal system is considered lacking according to the opinion expressed?", "answerable": true, "rank": 1, "retrieval_ms": 421.26179102342576}
+{"id": "q007", "question": "Which novel was inspired by the author's experiences during wartime?", "answerable": true, "rank": 1, "retrieval_ms": 414.22283300198615}
+{"id": "q008", "question": "What is the purpose of the GLUE benchmark?", "answerable": true, "rank": 1, "retrieval_ms": 550.5262500373647}
+{"id": "q009", "question": "How does multi-head attention improve information processing in models?", "answerable": true, "rank": 1, "retrieval_ms": 687.3762089526281}
+{"id": "q010", "question": "What is the title of the paper presented by Mandar Joshi and his colleagues at the 55th Annual Meeting of the Association for Computational Linguistics?", "answerable": true, "rank": null, "retrieval_ms": 496.91749998601153}
+{"id": "q011", "question": "What novel is written by the author of 'A Farewell to Arms'?", "answerable": true, "rank": 1, "retrieval_ms": 514.9635000270791}
+{"id": "q012", "question": "Who were the key contributors to the development and improvement of the tensor2tensor model?", "answerable": true, "rank": 1, "retrieval_ms": 583.6322919931263}
+{"id": "q013", "question": "How does the RAG-Sequence model handle retrieved documents?", "answerable": true, "rank": 1, "retrieval_ms": 484.7607080009766}
+{"id": "q014", "question": "What factors are considered when calculating the model's computational cost?", "answerable": true, "rank": 6, "retrieval_ms": 466.981332981959}
+{"id": "q015", "question": "How does the decoder stack ensure predictions depend only on known outputs?", "answerable": true, "rank": 2, "retrieval_ms": 475.15308402944356}
+{"id": "q016", "question": "What is a key characteristic of the memory used in the document index?", "answerable": true, "rank": 1, "retrieval_ms": 414.65370799414814}
+{"id": "q017", "question": "How does retrieval impact the performance of NLP tasks?", "answerable": true, "rank": 1, "retrieval_ms": 560.9770420123823}
+{"id": "q018", "question": "How does the RAG model's accuracy change with different indices for world leaders?", "answerable": true, "rank": 1, "retrieval_ms": 506.879041029606}
+{"id": "q019", "question": "What is the primary difference between RAG and Closed-Book QA approaches?", "answerable": true, "rank": 1, "retrieval_ms": 618.3644580305554}
+{"id": "q020", "question": "What is the focus of the paper by Preksha Nema and Mitesh M. Khapra?", "answerable": true, "rank": 1, "retrieval_ms": 393.9057079842314}
+{"id": "q021", "question": "What is the author's opinion on the application of the law?", "answerable": true, "rank": 1, "retrieval_ms": 512.3487920500338}
+{"id": "q022", "question": "What vocabulary sizes were used in the different training settings for the transformer model?", "answerable": true, "rank": 5, "retrieval_ms": 720.5058750114404}
+{"id": "q023", "question": "Who are the authors of the paper titled 'Attention is all you need'?", "answerable": true, "rank": 1, "retrieval_ms": 506.4746669959277}
+{"id": "q024", "question": "Who authored the paper on a deep reinforced model for abstractive summarization?", "answerable": true, "rank": 1, "retrieval_ms": 722.3532919888385}
+{"id": "q025", "question": "What is the purpose of dividing the dot products by the square root of the key dimension in Scaled Dot-Product Attention?", "answerable": true, "rank": 1, "retrieval_ms": 502.86399998003617}
+{"id": "q026", "question": "Which model is more accurate in generating factual text, RAG or BART?", "answerable": true, "rank": 2, "retrieval_ms": 525.2235839725472}
+{"id": "q027", "question": "How does the number of retrieved documents affect the performance of RAG-Sequence and RAG-Token models?", "answerable": true, "rank": null, "retrieval_ms": 517.3130420153029}
+{"id": "q028", "question": "What dataset was used to train the English-German language model?", "answerable": true, "rank": 1, "retrieval_ms": 506.19329104665667}
+{"id": "q029", "question": "Who are the authors of the paper on coarse-to-fine question answering?", "answerable": true, "rank": 1, "retrieval_ms": 363.246374996379}
+{"id": "q030", "question": "What are some state-of-the-art methods used in sequence modeling and transduction tasks?", "answerable": true, "rank": 1, "retrieval_ms": 430.76799996197224}
+{"id": "q031", "question": "What is a key advantage of using the Transformer model for translation tasks?", "answerable": true, "rank": 1, "retrieval_ms": 422.8683330002241}
+{"id": "q032", "question": "What advantage does RAG have over REALM and T5+SSM in open-domain question answering?", "answerable": true, "rank": 1, "retrieval_ms": 775.6800420465879}
+{"id": "q033", "question": "What is the goal of the research involving retrieval modules and generative language models?", "answerable": true, "rank": 3, "retrieval_ms": 451.72216702485457}
+{"id": "q034", "question": "What advantage does combining parametric and non-parametric memory offer for knowledge-intensive tasks?", "answerable": true, "rank": 1, "retrieval_ms": 362.06887499429286}
+{"id": "q035", "question": "What techniques are used to improve the accuracy and BLEU score in the model?", "answerable": true, "rank": 1, "retrieval_ms": 470.22575000301003}
+{"id": "q036", "question": "What dropout rate was used in the experiment?", "answerable": true, "rank": 1, "retrieval_ms": 496.67870899429545}
+{"id": "q037", "question": "How does the generator choose content when creating an answer?", "answerable": true, "rank": 1, "retrieval_ms": 422.6294999825768}
+{"id": "q038", "question": "What advancements have been made in pre-trained language models for NLP tasks?", "answerable": true, "rank": 1, "retrieval_ms": 402.8587909997441}
+{"id": "q039", "question": "What are some limitations of implicit knowledge base models?", "answerable": true, "rank": 1, "retrieval_ms": 410.2521669701673}
+{"id": "q040", "question": "What is the main advantage of using dot-product attention over additive attention in practice?", "answerable": true, "rank": 1, "retrieval_ms": 506.33674999698997}
+{"id": "q041", "question": "Who are the authors of the paper on neural machine translation in linear time?", "answerable": true, "rank": 1, "retrieval_ms": 414.5158330211416}
+{"id": "q042", "question": "What is the structure of the feed-forward network in the encoder and decoder?", "answerable": true, "rank": 5, "retrieval_ms": 454.60604201070964}
+{"id": "q043", "question": "What is the purpose of using FAISS in the document retrieval process?", "answerable": true, "rank": 1, "retrieval_ms": 378.7478340091184}
+{"id": "q044", "question": "What is the purpose of using RAG models in the MSMARCO NLG task?", "answerable": true, "rank": 1, "retrieval_ms": 530.0567499944009}
+{"id": "q045", "question": "What is the purpose of using a single Wikipedia dump in the experiments?", "answerable": true, "rank": 1, "retrieval_ms": 614.2029170296155}
+{"id": "q046", "question": "What is the decoding procedure called that involves running an additional forward pass for each document?", "answerable": true, "rank": 1, "retrieval_ms": 484.29541604127735}
+{"id": "q047", "question": "Why are self-attention layers considered more efficient than recurrent layers?", "answerable": true, "rank": 1, "retrieval_ms": 408.982917026151}
+{"id": "q048", "question": "What is the advantage of using pre-trained access mechanisms in memory systems?", "answerable": true, "rank": 1, "retrieval_ms": 429.2313330224715}
+{"id": "q049", "question": "What is the main advantage of the Transformer model over traditional convolutional neural networks?", "answerable": true, "rank": null, "retrieval_ms": 596.4209170197137}
+{"id": "q050", "question": "What potential future research direction is suggested for improving the interaction of parametric and non-parametric memories?", "answerable": true, "rank": 1, "retrieval_ms": 797.1844170242548}
+{"id": "q051", "question": "What happens when the retrieval component collapses in a RAG model?", "answerable": true, "rank": null, "retrieval_ms": 950.5272079841234}
+{"id": "q052", "question": "What is the main advantage of the Transformer model compared to recurrent networks?", "answerable": true, "rank": 1, "retrieval_ms": 410.131124954205}
+{"id": "q053", "question": "What is the BLEU score achieved by the big model on the English-to-French translation task?", "answerable": true, "rank": 1, "retrieval_ms": 496.660582954064}
+{"id": "q054", "question": "What is the purpose of using a pre-trained bi-encoder from DPR in the document retrieval process?", "answerable": true, "rank": 1, "retrieval_ms": 418.48420799942687}

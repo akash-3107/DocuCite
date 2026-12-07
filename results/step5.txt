@@ -1,0 +1,53 @@
+python -m evaluation.run_eval baseline --retrieval-only --limit 10           
+10 questions, dataset 648b762a6d
+
+[baseline] cs800-ov100-clean, vector, rerank=False
+  10/10
+
+| experiment | recall@1 | recall@4 | recall@10 | mrr | faithfulness | answer_relevancy | refusal_on_unanswerable | citation_rate | latency_p95_s |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline | 0.90 | 0.90 | 1.00 | 0.91 | – | – | – | – | 0.82 |
+
+
+--------------
+
+python -m evaluation.run_eval --retrieval-only
+54 questions, dataset 648b762a6d
+
+[baseline] cs800-ov100-clean, vector, rerank=False
+  54/54
+  retrieval miss: q043  What is the purpose of using FAISS in the document retrieval process?
+
+[hybrid] cs800-ov100-clean, hybrid, rerank=False
+  54/54
+
+[hybrid_rerank] cs800-ov100-clean, hybrid, rerank=True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 7197.17it/s]
+  54/54
+
+[cs400] cs400-ov50-clean, hybrid, rerank=True
+  54/54
+  retrieval miss: q004  How does the retrieval-augmented generation approach utilize Wikipedia in its pr
+  retrieval miss: q010  What is the title of the paper presented by Mandar Joshi and his colleagues at t
+  retrieval miss: q027  How does the number of retrieved documents affect the performance of RAG-Sequenc
+  retrieval miss: q049  What is the main advantage of the Transformer model over traditional convolution
+  retrieval miss: q051  What happens when the retrieval component collapses in a RAG model?
+
+[cs1600] cs1600-ov200-clean, hybrid, rerank=True
+  54/54
+  retrieval miss: q043  What is the purpose of using FAISS in the document retrieval process?
+
+[baseline_raw] cs800-ov100-raw, vector, rerank=False
+  54/54
+  retrieval miss: q010  What is the title of the paper presented by Mandar Joshi and his colleagues at t
+  retrieval miss: q043  What is the purpose of using FAISS in the document retrieval process?
+
+| experiment | recall@1 | recall@4 | recall@10 | mrr | faithfulness | answer_relevancy | refusal_on_unanswerable | citation_rate | latency_p95_s |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline | 0.80 | 0.94 | 0.98 | 0.86 | – | – | – | – | 0.72 |
+| hybrid | 0.72 | 0.89 | 1.00 | 0.81 | – | – | – | – | 0.57 |
+| hybrid_rerank | 0.87 | 0.98 | 1.00 | 0.93 | – | – | – | – | 0.89 |
+| cs400 | 0.78 | 0.83 | 0.91 | 0.81 | – | – | – | – | 0.78 |
+| cs1600 | 0.76 | 0.93 | 0.98 | 0.84 | – | – | – | – | 0.96 |
+| baseline_raw | 0.72 | 0.91 | 0.96 | 0.80 | – | – | – | – | 0.83 |

@@ -1,0 +1,110 @@
+python -m scripts.compare_modes "..."
+W1025 00:37:38.626000 81123 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+=== vector only ===
+chunk   563  rag_paper.pdf p.2 | 'The Divine\nComedy (x) q\nQuery\nEncoder\nq(x)\nMIPS pθ\nGenerator\xa0pθ\n(Param'
+chunk   556  attention_paper.pdf p.14 | 'and 6. Note that the attentions are very sharp for this word.'
+chunk   554  attention_paper.pdf p.13 | 'Attention Visualizations\nInput-Input Layer5\nIt\nis\nin\nthis\nspirit\nthat\n'
+chunk   615  rag_paper.pdf p.10 | 'paper, as well as HuggingFace for their help in open-sourcing code to '
+
+=== hybrid ===
+chunk   563  rag_paper.pdf p.2 | 'The Divine\nComedy (x) q\nQuery\nEncoder\nq(x)\nMIPS pθ\nGenerator\xa0pθ\n(Param'
+chunk   556  attention_paper.pdf p.14 | 'and 6. Note that the attentions are very sharp for this word.'
+chunk   554  attention_paper.pdf p.13 | 'Attention Visualizations\nInput-Input Layer5\nIt\nis\nin\nthis\nspirit\nthat\n'
+chunk   615  rag_paper.pdf p.10 | 'paper, as well as HuggingFace for their help in open-sourcing code to '
+
+=== hybrid+rerank ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 794/794 [00:00<00:00, 3.02MB/s]
+model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████████████████████████████| 86.0MB, 3.02MB/s  
+model.safetensors: reconstructing file: 100%|████████████████████████████████████████████████████████████████████████████████████████| 90.9MB / 90.9MB, 6.60MB/s  
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 9224.24it/s]
+tokenizer_config.json: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████| 1.33k/1.33k [00:00<00:00, 3.25MB/s]
+vocab.txt: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████| 232k/232k [00:00<00:00, 12.5MB/s]
+tokenizer.json: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████| 711k/711k [00:00<00:00, 6.29MB/s]
+special_tokens_map.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████| 132/132 [00:00<00:00, 564kB/s]
+chunk   506  attention_paper.pdf p.2 | 'sequence (y1, ..., ym) of symbols one element at a time. At each step '
+chunk   624  rag_paper.pdf p.11 | 'Through 07-02-2018.\n[19] Kelvin Guu, Tatsunori B. Hashimoto, Yonatan O'
+chunk   556  attention_paper.pdf p.14 | 'and 6. Note that the attentions are very sharp for this word.'
+chunk   649  rag_paper.pdf p.16 | '[66] Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clemen'
+
+
+
+---------------
+
+python -m scripts.ask
+
+W1025 00:39:36.620000 81466 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DocPilot chat. Ctrl+C to quit.
+
+You: What retriever does the RAG model use?
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 7340.15it/s]
+
+DocPilot: The RAG model uses a dense retriever initialized using DPR’s retriever, which employs retrieval supervision on Natural Questions [rag_paper.pdf, p.5].
+
+  - rag_paper.pdf p.7 rerank 6.74
+  - rag_paper.pdf p.5 rerank 6.28
+  - rag_paper.pdf p.3 rerank 5.79
+  - rag_paper.pdf p.7 rerank 5.03
+  [9841 ms]
+
+You: And what generator?
+
+  (rewritten as: What generator does the RAG model use?)
+
+DocPilot: The RAG model uses a seq2seq transformer as its generator, specifically BART [32] [rag_paper.pdf, p.2].
+
+  - rag_paper.pdf p.3 rerank 5.82
+  - rag_paper.pdf p.2 rerank 4.31
+  - rag_paper.pdf p.3 rerank 4.23
+  - rag_paper.pdf p.2 rerank 3.59
+  [4087 ms]
+
+  -----------
+
+
+
+  python -m scripts.ask --no-rewrite
+W1025 00:41:51.430000 81855 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+DocPilot chat. Ctrl+C to quit.
+
+You: What retriever does the RAG model use?
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 7675.45it/s]
+
+DocPilot: The RAG model uses a dense retriever initialized using DPR’s retriever, which employs retrieval supervision on Natural Questions [rag_paper.pdf, p.5].
+
+  - rag_paper.pdf p.7 rerank 6.74
+  - rag_paper.pdf p.5 rerank 6.28
+  - rag_paper.pdf p.3 rerank 5.79
+  - rag_paper.pdf p.7 rerank 5.03
+  [10748 ms]
+
+You: And what generator?
+
+DocPilot: The generator used is BART-large, a pre-trained seq2seq transformer with 400M parameters [rag_paper.pdf, p.3].
+
+  - rag_paper.pdf p.3 rerank -1.09
+  - rag_paper.pdf p.6 rerank -3.07
+  - rag_paper.pdf p.3 rerank -3.20
+  - rag_paper.pdf p.2 rerank -4.03
+  [3241 ms]
+
+
+
+  ----------
+
+
+  docker compose exec db psql -U docpilot -c \
+  "SELECT id, question, rewritten_question, retriever_config->>'retrieval' AS retrieval, latency_ms FROM queries ORDER BY id DESC LIMIT 5;"
+ id |                   question                    |           rewritten_question           | retrieval | latency_ms 
+----+-----------------------------------------------+----------------------------------------+-----------+------------
+  6 | And what generator?                           | And what generator?                    | hybrid    |       3241
+  5 | What retriever does the RAG model use?        | What retriever does the RAG model use? | hybrid    |      10748
+  4 | And what generator?                           | What generator does the RAG model use? | hybrid    |       4087
+  3 | What retriever does the RAG model use?        | What retriever does the RAG model use? | hybrid    |       9841
+  2 | What are the two components of the RAG model? |                                        |           |       3084
+(5 rows)
+
+
+----------
